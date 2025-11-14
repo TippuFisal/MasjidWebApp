@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masjid Mohalla Member Registration / மஸ்ஜித் மொஹல்லா உறுப்பினர் பதிவு</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .section-card { 
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #16a34a;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #334155;
+            margin-bottom: 0.5rem;
+        }
+
+        .tamil-label {
+            color: #64748b;
+            font-weight: 400;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 0.625rem 0.875rem;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.9375rem;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #16a34a;
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+        }
+
+        .form-input:invalid:not(:placeholder-shown), .form-input.error {
+            border-color: #ef4444;
+        }
+
+        .form-input:valid:not(:placeholder-shown) {
+            border-color: #10b981;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .form-input:invalid:not(:placeholder-shown) + .error-message,
+        .form-input.show-error + .error-message {
+            display: block;
+        }
+
+        .form-input:valid:not(:placeholder-shown) + .error-message {
+            display: none;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .radio-item input[type="radio"] {
+            width: 1.125rem;
+            height: 1.125rem;
+            cursor: pointer;
+            accent-color: #16a34a;
+        }
+
+        .btn-primary {
+            background: #16a34a;
+            color: white;
+            padding: 0.875rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #15803d;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+        }
+
+        .btn-secondary {
+            background: #3b82f6;
+            color: white;
+            padding: 0.625rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.875rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: #2563eb;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.875rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .wife-card {
+            background: #f0fdf4;
+            border: 2px solid #86efac;
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .wife-header {
+            background: #16a34a;
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            font-size: 1.125rem;
+        }
+
+        .child-card {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .child-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .child-number {
+            font-weight: 600;
+            color: #16a34a;
+            font-size: 1rem;
+        }
+
+        .photo-upload-box {
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .photo-upload-box:hover {
+            border-color: #16a34a;
+            background: #f0fdf4;
+        }
+
+        .photo-preview {
+            max-width: 150px;
+            max-height: 150px;
+            margin: 0 auto;
+            border-radius: 8px;
+        }
+
+        .required {
+            color: #ef4444;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .wife-selector-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .wife-selector-btn {
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .wife-selector-btn:hover {
+            border-color: #16a34a;
+            background: #f0fdf4;
+        }
+
+        .wife-selector-btn.active {
+            border-color: #16a34a;
+            background: #16a34a;
+            color: white;
+        }
+
+        @media (max-width: 640px) {
+            .section-card {
+                padding: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.125rem;
+            }
+
+            .btn-primary {
+                padding: 0.75rem 1.5rem;
+            }
+
+            .wife-selector-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
+                Masjid Member Registration
+            </h1>
+            <h2 class="text-xl md:text-2xl text-gray-600">
+                மஸ்ஜித் உறுப்பினர் பதிவு
+            </h2>
+        </div>
+
+        <form id="memberForm" enctype="multipart/form-data" novalidate>
+
+            <!-- Head of Family Section -->
+            <div class="section-card">
+                <h3 class="section-title">Head of Family / குடும்பத் தலைவர்</h3>
+                <p class="text-sm text-gray-600 mb-3">
+                    If the husband has passed away, select <strong>Wife</strong> as Head of Family and fill husband details below.
+                    / கணவர் மறைந்திருந்தால், <strong>குடும்பத் தலைவர்</strong> ஆக "மனைவி" என்பதைத் தேர்ந்தெடுத்து, கீழே கணவர் விவரங்களை நிரப்பவும்.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="form-label">Head of Family / குடும்பத் தலைவர்</label>
+                        <select id="headOfFamily" name="headOfFamily" class="form-select">
+                            <option value="">Select / தேர்ந்தெடு</option>
+                            <option value="Husband" selected>Husband / கணவர்</option>
+                            <option value="Wife">Wife / மனைவி</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Applicant Details Section -->
+            <div class="section-card">
+                <h3 class="section-title">Applicant Details / விண்ணப்பதாரர் விவரங்கள்</h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Photo Upload -->
+                    <div class="md:col-span-2">
+                        <label class="form-label">Photo / புகைப்படம்</label>
+                        <div class="photo-upload-box" onclick="document.getElementById('photoInput').click()">
+                            <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="previewPhoto(event)">
+                            <div id="photoPreview">
+                                <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                                    <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                <p class="mt-2 text-sm text-gray-600">Click to upload photo</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Full Name -->
+                    <div class="md:col-span-2">
+                        <label class="form-label">
+                            Full Name / முழுப் பெயர் <span class="required">*</span>
+                        </label>
+                        <input type="text" id="fullName" name="fullName" class="form-input"
+                               pattern="^[a-zA-Z\s.]+$"
+                               placeholder="Enter full name"
+                               required>
+                        <p class="error-message">Please enter a valid name (letters only)</p>
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div>
+                        <label class="form-label">
+                            Phone Number / தொலைபேசி எண் <span class="required">*</span>
+                        </label>
+                        <input type="tel" id="phoneNumber" name="phoneNumber" class="form-input"
+                               pattern="^[6-9]\d{9}$"
+                               placeholder="10 digit mobile number"
+                               maxlength="10"
+                               required>
+                        <p class="error-message">Enter valid 10-digit mobile number</p>
+                    </div>
+
+                    <!-- Alternate Number -->
+                    <div>
+                        <label class="form-label">
+                            Alternate Number (WhatsApp) / மாற்று எண்
+                        </label>
+                        <input type="tel" id="alternateNumber" name="alternateNumber" class="form-input"
+                               pattern="^[6-9]\d{9}$"
+                               placeholder="10 digit mobile number"
+                               maxlength="10">
+                        <p class="error-message">Enter valid 10-digit mobile number</p>
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+                        <label class="form-label">Email ID / மின்னஞ்சல்</label>
+                        <input type="email" id="email" name="email" class="form-input"
+                               pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                               placeholder="example@email.com">
+                        <p class="error-message">Enter valid email address</p>
+                    </div>
+
+                    <!-- DOB -->
+                    <div>
+                        <label class="form-label">Date of Birth / பிறந்த தேதி</label>
+                        <input type="date" id="dob" name="dob" class="form-input" max="2025-12-31">
+                    </div>
+
+                    <!-- Caste -->
+                    <div>
+                        <label class="form-label">Caste / சாதி</label>
+                        <select id="caste" name="caste" class="form-select">
+                            <option value="">Select / தேர்ந்தெடு</option>
+                            <option value="Dakni">Dakni / டக்னி</option>
+                            <option value="Labbai">Labbai / லப்பை</option>
+                            <option value="Others">Others / மற்றவை</option>
+                        </select>
+                    </div>
+
+                    <!-- Aadhar Number -->
+                    <div>
+                        <label class="form-label">Aadhar Number / ஆதார் எண்</label>
+                        <input type="text" id="aadharNumber" name="aadharNumber" class="form-input"
+                               pattern="^[2-9]\d{11}$"
+                               placeholder="12 digit Aadhar number"
+                               maxlength="12"
+                               oninput="handleAadharInput(this)">
+                        <p class="error-message">Enter valid 12-digit Aadhar number</p>
+                    </div>
+
+                    <!-- Qualification -->
+                    <div>
+                        <label class="form-label">Qualification / கல்வித் தகுதி</label>
+                        <input type="text" id="qualification" name="qualification" class="form-input" placeholder="e.g., B.Tech, MBA">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Occupation Section -->
+            <div class="section-card">
+                <h3 class="section-title">Occupation / தொழில்</h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Occupation Type -->
+                    <div>
+                        <label class="form-label">Occupation Type / தொழில் வகை</label>
+                        <select id="occupationType" name="occupationType" class="form-select">
+                            <option value="">Select / தேர்ந்தெடு</option>
+                            <option value="Working">Working / வேலை</option>
+                            <option value="Business">Business / வியாபாரம்</option>
+                            <option value="Unemployed">Unemployed / வேலையில்லாதவர்</option>
+                            <option value="Retired">Retired / ஓய்வு பெற்றவர்</option>
+                        </select>
+                    </div>
+
+                    <!-- Occupation Details -->
+                    <div>
+                        <label class="form-label">Occupation Details / தொழில் விவரம்</label>
+                        <input type="text" id="occupationDetails" name="occupationDetails" class="form-input" placeholder="e.g., Software Engineer">
+                    </div>
+
+                    <!-- Company/Business Name -->
+                    <div class="md:col-span-2">
+                        <label class="form-label">Company or Business Name / நிறுவனம் அல்லது வியாபார பெயர்</label>
+                        <input type="text" id="companyName" name="companyName" class="form-input" placeholder="Company/Business name">
+                    </div>
+
+                    <!-- Monthly Family Income -->
+                    <div class="md:col-span-2">
+                        <label class="form-label">Monthly Family Income / மாத குடும்ப வருமானம்</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="income1" name="monthlyIncome" value="Below 10,000">
+                                <label for="income1">Below ₹10,000</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="income2" name="monthlyIncome" value="10,000 - 25,000">
+                                <label for="income2">₹10,000 - ₹25,000</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="income3" name="monthlyIncome" value="25,000 - 50,000">
+                                <label for="income3">₹25,000 - ₹50,000</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="income4" name="monthlyIncome" value="50,000 - 1,00,000">
+                                <label for="income4">₹50,000 - ₹1,00,000</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="income5" name="monthlyIncome" value="Above 1,00,000">
+                                <label for="income5">Above ₹1,00,000</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Residential Section -->
+            <div class="section-card">
+                <h3 class="section-title">Residential Information / குடியிருப்பு தகவல்</h3>
+
+                <div class="grid grid-cols-1 gap-6">
+                    <!-- House Type -->
+                    <div>
+                        <label class="form-label">House Type / வீடு வகை</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="ownHouse" name="houseType" value="Own House">
+                                <label for="ownHouse">Own House / சொந்த வீடு</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="rentHouse" name="houseType" value="Rent House">
+                                <label for="rentHouse">Rent House / வாடகை வீடு</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Address -->
+                    <div>
+                        <label class="form-label">Address / முகவரி</label>
+                        <textarea id="address" name="address" rows="4" class="form-textarea" placeholder="Enter full address"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Father Details Section -->
+            <div class="section-card">
+                <h3 class="section-title">Father Details / தந்தை விவரங்கள்</h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Father Name -->
+                    <div>
+                        <label class="form-label">Father Name / தந்தை பெயர்</label>
+                        <input type="text" id="fatherName" name="fatherName" class="form-input" placeholder="Father's name">
+                    </div>
+
+                    <!-- Father Status -->
+                    <div>
+                        <label class="form-label">Father Status / தந்தை நிலை</label>
+                        <select id="fatherStatus" name="fatherStatus" class="form-select" onchange="handleFatherStatusChange()">
+                            <option value="">Select / தேர்ந்தெடு</option>
+                            <option value="Alive">Alive / உயிருடன்</option>
+                            <option value="Late">Late / மறைந்தவர்</option>
+                        </select>
+                    </div>
+
+                    <!-- Father Death Year (Conditional) -->
+                    <div id="fatherDeathYearField" class="hidden">
+                        <label class="form-label">Father Death Year / தந்தை மறைந்த ஆண்டு</label>
+                        <input type="number" id="fatherDeathYear" name="fatherDeathYear" class="form-input" min="1900" max="2025" placeholder="YYYY">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mother Details Section -->
+            <div class="section-card">
+                <h3 class="section-title">Mother Details / தாய் விவரங்கள்</h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Mother Name -->
+                    <div>
+                        <label class="form-label">Mother Name / தாய் பெயர்</label>
+                        <input type="text" id="motherName" name="motherName" class="form-input" placeholder="Mother's name">
+                    </div>
+
+                    <!-- Mother Status -->
+                    <div>
+                        <label class="form-label">Mother Status / தாய் நிலை</label>
+                        <select id="motherStatus" name="motherStatus" class="form-select" onchange="handleMotherStatusChange()">
+                            <option value="">Select / தேர்ந்தெடு</option>
+                            <option value="Alive">Alive / உயிருடன்</option>
+                            <option value="Late">Late / மறைந்தவர்</option>
+                        </select>
+                    </div>
+
+                    <!-- Mother Death Year (Conditional) -->
+                    <div id="motherDeathYearField" class="hidden">
+                        <label class="form-label">Mother Death Year / தாய் மறைந்த ஆண்டு</label>
+                        <input type="number" id="motherDeathYear" name="motherDeathYear" class="form-input" min="1900" max="2025" placeholder="YYYY">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wife Details Section (For Male Applicants) -->
+            <div id="wifeSection" class="section-card hidden">
+                <h3 class="section-title">Wife Details / மனைவி விவரங்கள்</h3>
+
+                <div class="mb-6">
+                    <label class="form-label">How many wives (total, including past marriages)? / எத்தனை மனைவிகள் (மொத்தம், கடந்த திருமணங்கள் உட்பட)?</label>
+                    <p class="text-sm text-gray-600 mb-3">Select total number of marriages. You will specify status (Present/Divorced/Expired) for each wife.</p>
+                    <div class="wife-selector-grid">
+                        <div class="wife-selector-btn active" onclick="selectWivesCount(1)">
+                            <div class="text-2xl">1</div>
+                            <div class="text-xs mt-1">One Wife</div>
+                        </div>
+                        <div class="wife-selector-btn" onclick="selectWivesCount(2)">
+                            <div class="text-2xl">2</div>
+                            <div class="text-xs mt-1">Two Wives</div>
+                        </div>
+                        <div class="wife-selector-btn" onclick="selectWivesCount(3)">
+                            <div class="text-2xl">3</div>
+                            <div class="text-xs mt-1">Three Wives</div>
+                        </div>
+                        <div class="wife-selector-btn" onclick="selectWivesCount(4)">
+                            <div class="text-2xl">4</div>
+                            <div class="text-xs mt-1">Four Wives</div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="numberOfWives" name="numberOfWives" value="1">
+                </div>
+
+                <!-- Wife Sections Container -->
+                <div id="wivesContainer"></div>
+            </div>
+
+            <!-- Husband Details Section (For Female Applicants) -->
+            <div id="husbandSection" class="section-card hidden">
+                <h3 class="section-title">Husband Details / கணவர் விவரங்கள்</h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="form-label">Husband Name / கணவர் பெயர்</label>
+                        <input type="text" id="husbandName" name="husbandName" class="form-input" placeholder="Husband's name">
+                    </div>
+                    <div>
+                        <label class="form-label">Date of Birth / பிறந்த தேதி</label>
+                        <input type="date" id="husbandDOB" name="husbandDOB" class="form-input" max="2025-12-31">
+                    </div>
+                    <div>
+                        <label class="form-label">Occupation / தொழில்</label>
+                        <input type="text" id="husbandOccupation" name="husbandOccupation" class="form-input" placeholder="Occupation">
+                    </div>
+                    <div>
+                        <label class="form-label">Nativity / பூர்வீகம்</label>
+                        <input type="text" id="husbandNativity" name="husbandNativity" class="form-input" placeholder="Nativity">
+                    </div>
+                    <div>
+                        <label class="form-label">Caste / சாதி</label>
+                        <select id="husbandCaste" name="husbandCaste" class="form-select">
+                            <option value="">Select / தேர்ந்தெடு</option>
+                            <option value="Dakni">Dakni / டக்னி</option>
+                            <option value="Labbai">Labbai / லப்பை</option>
+                            <option value="Others">Others / மற்றவை</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label">Qualification / கல்வித் தகுதி</label>
+                        <input type="text" id="husbandQualification" name="husbandQualification" class="form-input" placeholder="Qualification">
+                    </div>
+                    <div>
+                        <label class="form-label">Blood Group / இரத்த வகை</label>
+                        <select id="husbandBloodGroup" name="husbandBloodGroup" class="form-select">
+                            <option value="">Select / தேர்ந்தெடு</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label">Husband Status / கணவர் நிலை</label>
+                        <select id="husbandStatus" name="husbandStatus" class="form-select">
+                            <option value="">Select / தேர்ந்தெடு</option>
+                            <option value="Present">Present / தற்போது</option>
+                            <option value="Divorced">Divorced / விவாகரத்து</option>
+                            <option value="Expired">Expired / மறைந்தவர்</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Children Details Section -->
+            <div class="section-card">
+                <h3 class="section-title">Children Details / குழந்தைகள் விவரங்கள்</h3>
+
+                <div id="childrenContainer">
+                    <!-- Children will be added dynamically -->
+                </div>
+
+                <button type="button" class="btn-secondary" onclick="addChild()">
+                    + Add Child / குழந்தை சேர்க்க
+                </button>
+            </div>
+
+            <!-- Remarks Section -->
+            <div class="section-card">
+                <h3 class="section-title">Remarks / குறிப்புகள்</h3>
+
+                <div>
+                    <label class="form-label">Remarks / குறிப்புகள்</label>
+                    <textarea id="remarks" name="remarks" rows="4" class="form-textarea" placeholder="Any additional information..."></textarea>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="mt-8">
+                <button type="submit" class="btn-primary">
+                    Save / சேமிக்கவும்
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        let currentWivesCount = 0;
+        let childrenList = [];
+
+        // Photo preview
+        function previewPhoto(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('photoPreview').innerHTML =
+                        `<img src="${e.target.result}" alt="Photo Preview" class="photo-preview">`;
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Handle Aadhar Input
+        function handleAadharInput(input) {
+            // Only allow numbers
+            input.value = input.value.replace(/[^0-9]/g, '');
+
+            // Validate and remove error class if valid
+            if (input.value.length === 12 && /^[2-9]\d{11}$/.test(input.value)) {
+                input.classList.remove('error');
+                input.classList.remove('show-error');
+            } else if (input.value.length > 0 && input.value.length < 12) {
+                input.classList.add('show-error');
+            }
+        }
+
+        // Handle Head of Family Change
+        function handleHeadOfFamilyChange() {
+            const headOfFamily = document.getElementById('headOfFamily').value;
+            const wifeSection = document.getElementById('wifeSection');
+            const husbandSection = document.getElementById('husbandSection');
+
+            if (headOfFamily === 'Husband') {
+                // Male head: show wives section, hide husband section
+                wifeSection.classList.remove('hidden');
+                husbandSection.classList.add('hidden');
+                // ensure at least one wife is set by default
+                if (!document.getElementById('wivesContainer').children.length) {
+                    selectWivesCount(1);
+                }
+            } else if (headOfFamily === 'Wife') {
+                // Female head: show husband section, hide wives section
+                husbandSection.classList.remove('hidden');
+                wifeSection.classList.add('hidden');
+            } else {
+                // None selected
+                wifeSection.classList.add('hidden');
+                husbandSection.classList.add('hidden');
+            }
+        }
+
+        // Handle Father Status Change
+        function handleFatherStatusChange() {
+            const fatherStatus = document.getElementById('fatherStatus').value;
+            const fatherDeathYearField = document.getElementById('fatherDeathYearField');
+
+            if (fatherStatus === 'Late') {
+                fatherDeathYearField.classList.remove('hidden');
+            } else {
+                fatherDeathYearField.classList.add('hidden');
+            }
+        }
+
+        // Handle Mother Status Change
+        function handleMotherStatusChange() {
+            const motherStatus = document.getElementById('motherStatus').value;
+            const motherDeathYearField = document.getElementById('motherDeathYearField');
+
+            if (motherStatus === 'Late') {
+                motherDeathYearField.classList.remove('hidden');
+            } else {
+                motherDeathYearField.classList.add('hidden');
+            }
+        }
+
+        // Select Number of Wives
+        function selectWivesCount(count) {
+            currentWivesCount = count;
+            document.getElementById('numberOfWives').value = count;
+
+            // Update button states
+            const buttons = document.querySelectorAll('.wife-selector-btn');
+            buttons.forEach((btn, index) => {
+                if (index + 1 === count) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // Generate wife sections
+            generateWifeSections(count);
+
+            // Re-render children so that mother options (wives) are accurate
+            renderChildren();
+        }
+
+        // Generate Wife Sections
+        function generateWifeSections(count) {
+            const container = document.getElementById('wivesContainer');
+            container.innerHTML = '';
+
+            const wifeTamil = ['மனைவி', 'மனைவி', 'மனைவி', 'மனைவி'];
+            const wifeNumbers = ['First', 'Second', 'Third', 'Fourth'];
+
+            for (let i = 1; i <= count; i++) {
+                const wifeCard = document.createElement('div');
+                wifeCard.className = 'wife-card';
+                wifeCard.innerHTML = `
+                    <div class="wife-header">
+                        ${wifeNumbers[i-1]} Wife Details / ${wifeTamil[i-1]} ${i} விவரங்கள்
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="form-label">Name / பெயர்</label>
+                            <input type="text" id="wife${i}Name" name="wife${i}Name" class="form-input" placeholder="Wife's name">
+                        </div>
+                        <div>
+                            <label class="form-label">Date of Birth / பிறந்த தேதி</label>
+                            <input type="date" id="wife${i}DOB" name="wife${i}DOB" class="form-input" max="2025-12-31">
+                        </div>
+                        <div>
+                            <label class="form-label">Marriage Date / திருமண தேதி</label>
+                            <input type="date" id="wife${i}MarriageDate" name="wife${i}MarriageDate" class="form-input" max="2025-12-31">
+                        </div>
+                        <div>
+                            <label class="form-label">Occupation / தொழில்</label>
+                            <input type="text" id="wife${i}Occupation" name="wife${i}Occupation" class="form-input" placeholder="Occupation">
+                        </div>
+                        <div>
+                            <label class="form-label">Nativity / பூர்வீகம்</label>
+                            <input type="text" id="wife${i}Nativity" name="wife${i}Nativity" class="form-input" placeholder="Nativity">
+                        </div>
+                        <div>
+                            <label class="form-label">Caste / சாதி</label>
+                            <select id="wife${i}Caste" name="wife${i}Caste" class="form-select">
+                                <option value="">Select / தேர்ந்தெடு</option>
+                                <option value="Dakni">Dakni / டக்னி</option>
+                                <option value="Labbai">Labbai / லப்பை</option>
+                                <option value="Others">Others / மற்றவை</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">Qualification / கல்வித் தகுதி</label>
+                            <input type="text" id="wife${i}Qualification" name="wife${i}Qualification" class="form-input" placeholder="Qualification">
+                        </div>
+                        <div>
+                            <label class="form-label">Blood Group / இரத்த வகை</label>
+                            <select id="wife${i}BloodGroup" name="wife${i}BloodGroup" class="form-select">
+                                <option value="">Select / தேர்ந்தெடு</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">Status / நிலை <span class="required">*</span></label>
+                            <select id="wife${i}Status" name="wife${i}Status" class="form-select" required>
+                                <option value="">Select / தேர்ந்தெடு</option>
+                                <option value="Present">Present / தற்போது</option>
+                                <option value="Divorced">Divorced / விவாகரத்து</option>
+                                <option value="Expired">Expired / மறைந்தவர்</option>
+                            </select>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(wifeCard);
+            }
+        }
+
+        // Add Child: push a new placeholder object and re-render
+        function addChild() {
+            childrenList.push({});
+            renderChildren();
+        }
+
+        // Remove Child using event delegation on the container
+        document.getElementById('childrenContainer').addEventListener('click', function(e) {
+            if (e.target.classList.contains('remove-child-btn')) {
+                const index = parseInt(e.target.getAttribute('data-child-index'));
+                if (!isNaN(index)) {
+                    childrenList.splice(index, 1);
+                    renderChildren();
+                }
+            }
+        });
+
+        // Render all children with correct numbering and updated mother options
+        function renderChildren() {
+            const childrenContainer = document.getElementById('childrenContainer');
+            childrenContainer.innerHTML = '';
+
+            const headOfFamily = document.getElementById('headOfFamily').value;
+            let motherOptions = '<option value="">Select / தேர்ந்தெடு</option>';
+
+            if (headOfFamily === 'Husband') {
+                const wivesCount = parseInt(document.getElementById('numberOfWives').value) || 0;
+                for (let i = 1; i <= wivesCount; i++) {
+                    const wifeName = document.getElementById(`wife${i}Name`)?.value || `Wife ${i}`;
+                    const wifeStatus = document.getElementById(`wife${i}Status`)?.value || '';
+                    const statusLabel = wifeStatus ? ` - ${wifeStatus}` : '';
+                    motherOptions += `<option value="Wife ${i}">${wifeName} (Wife ${i}${statusLabel})</option>`;
+                }
+            } else if (headOfFamily === 'Wife') {
+                motherOptions += '<option value="Self">Self / நானே</option>';
+            }
+
+            childrenList.forEach((child, idx) => {
+                const childNumber = idx + 1;
+                const childCard = document.createElement('div');
+                childCard.className = 'child-card';
+                childCard.id = `child-${childNumber}`;
+                childCard.innerHTML = `
+                    <div class="child-header">
+                        <span class="child-number">Child ${childNumber} / குழந்தை ${childNumber}</span>
+                        <button type="button" class="btn-danger remove-child-btn" data-child-index="${idx}">Remove / நீக்கு</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="form-label">Name / பெயர்</label>
+                            <input type="text" name="child${childNumber}Name" class="form-input" placeholder="Child's name">
+                        </div>
+                        <div>
+                            <label class="form-label">Date of Birth / பிறந்த தேதி</label>
+                            <input type="date" name="child${childNumber}DOB" class="form-input" max="2025-12-31">
+                        </div>
+                        <div>
+                            <label class="form-label">Mother / தாய்</label>
+                            <select name="child${childNumber}Mother" class="form-select">
+                                ${motherOptions}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">Qualification / கல்வித் தகுதி</label>
+                            <input type="text" name="child${childNumber}Qualification" class="form-input" placeholder="Qualification">
+                        </div>
+                        <div>
+                            <label class="form-label">Marriage Status / திருமண நிலை</label>
+                            <select name="child${childNumber}MarriageStatus" class="form-select">
+                                <option value="">Select / தேர்ந்தெடு</option>
+                                <option value="Single">Single / திருமணமாகாதவர்</option>
+                                <option value="Married">Married / திருமணமானவர்</option>
+                                <option value="Divorced">Divorced / விவாகரத்து</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">Blood Group / இரத்த வகை</label>
+                            <select name="child${childNumber}BloodGroup" class="form-select">
+                                <option value="">Select / தேர்ந்தெடு</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">Physically Challenged / உடல் குறைபாடு</label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" id="child${childNumber}PhyYes" name="child${childNumber}PhyChallenged" value="Yes">
+                                    <label for="child${childNumber}PhyYes">Yes / ஆம்</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="child${childNumber}PhyNo" name="child${childNumber}PhyChallenged" value="No">
+                                    <label for="child${childNumber}PhyNo">No / இல்லை</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                childrenContainer.appendChild(childCard);
+            });
+        }
+
+        // Form Submit Handler
+        document.getElementById('memberForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Check form validity
+            if (!this.checkValidity()) {
+                const invalidInputs = this.querySelectorAll(':invalid');
+                invalidInputs[0]?.focus();
+                alert('Please fill all required fields correctly / தயவுசெய்து அனைத்து தேவையான புலங்களையும் சரியாக நிரப்பவும்');
+                return;
+            }
+
+            const formData = new FormData(this);
+            const data = {};
+
+            for (let [key, value] of formData.entries()) {
+                data[key] = value;
+            }
+
+            console.log('Form Data:', data);
+            console.log('Form Data JSON:', JSON.stringify(data, null, 2));
+
+            alert('Form saved successfully! / படிவம் வெற்றிகரமாக சேமிக்கப்பட்டது!\n\nCheck console for form data.');
+        });
+
+        // Real-time validation feedback
+        document.querySelectorAll('.form-input').forEach(input => {
+            input.addEventListener('blur', function() {
+                if (this.value && !this.checkValidity()) {
+                    this.classList.add('error');
+                } else {
+                    this.classList.remove('error');
+                }
+            });
+        });
+
+        // Initialize on DOMContentLoaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Apply default head of family logic
+            handleHeadOfFamilyChange();
+
+            // Ensure one wife section if Husband is default
+            if (document.getElementById('headOfFamily').value === 'Husband') {
+                selectWivesCount(1);
+            }
+
+            // Initial children render (empty)
+            renderChildren();
+        });
+
+        // Update sections and children when Head of Family changes
+        document.getElementById('headOfFamily').addEventListener('change', function() {
+            handleHeadOfFamilyChange();
+            renderChildren();
+        });
+    </script>
+</body>
+</html>
